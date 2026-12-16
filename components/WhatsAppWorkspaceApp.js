@@ -162,9 +162,25 @@ export default function WhatsAppWorkspaceApp() {
     showToast(`Conversation marked as ${status}.`);
   };
 
-  const handleSendMessage = (id, text) => {
+  const handleSendMessage = (id, payload) => {
     const newMsgId = String(265900 + Math.floor(Math.random() * 900));
-    const nowTime = "04:09 pm";
+    const nowTime = "04:56 pm";
+    const normalized =
+      typeof payload === "string"
+        ? { type: "text", text: payload }
+        : payload;
+
+    const previewFallback =
+      normalized.text ||
+      (normalized.type === "image"
+        ? "📷 Photo"
+        : normalized.type === "video"
+        ? "🎥 Video"
+        : normalized.type === "document"
+        ? `📄 ${normalized.media?.fileName || "Document"}`
+        : normalized.type === "voice"
+        ? `🎤 Voice message (${normalized.media?.durationLabel || "0:01"})`
+        : "");
 
     setConversations((prev) =>
       prev.map((c) => {
@@ -173,7 +189,10 @@ export default function WhatsAppWorkspaceApp() {
           id: newMsgId,
           direction: "outbound",
           senderName: CURRENT_USER.name,
-          text,
+          type: normalized.type || "text",
+          text: normalized.text || "",
+          media: normalized.media || null,
+          replyTo: normalized.replyTo || null,
           time: nowTime,
           dateGroup: "16 DEC 2026",
           status: "Delivered",
@@ -181,7 +200,7 @@ export default function WhatsAppWorkspaceApp() {
         };
         return {
           ...c,
-          lastMessageText: text,
+          lastMessageText: previewFallback,
           lastMessageTime: "1s ago",
           lastMessageDateKey: "today",
           awaitingResponse: false,

@@ -54,7 +54,6 @@ export default function CustomerDetailsPanel({
 
   return (
     <>
-      {/* Backdrop for slide-over drawer on compact screens (< xl) */}
       {isOpen && (
         <div
           onClick={onClose}
@@ -96,7 +95,7 @@ export default function CustomerDetailsPanel({
           </div>
 
           <div className="space-y-3.5">
-            {/* Card 1: Customer Profile — High Contrast */}
+            {/* Card 1: Customer Profile */}
             <div className="rounded-2xl border border-slate-300/90 bg-white p-4 shadow-2xs">
               <div className="flex items-center gap-3">
                 <div
@@ -164,7 +163,7 @@ export default function CustomerDetailsPanel({
               </div>
             </div>
 
-            {/* Card 2: Linked Order Details — High Contrast */}
+            {/* Card 2: Linked Order Details */}
             <div className="rounded-2xl border border-slate-300/90 bg-white p-4 shadow-2xs">
               {order ? (
                 <>

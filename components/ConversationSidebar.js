@@ -107,7 +107,7 @@ export default function ConversationSidebar({
 
   return (
     <aside className="flex h-full w-[336px] shrink-0 flex-col bg-white xl:w-[360px]">
-      {/* Compact WhatsApp Number Switcher Row (Aligned with Chat Header Height) */}
+      {/* Compact WhatsApp Number Switcher Row */}
       <div className="flex h-[62px] shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 bg-white px-3.5">
         <div className="relative min-w-0 flex-1" ref={accountRef}>
           <button
@@ -423,7 +423,7 @@ export default function ConversationSidebar({
         </div>
       </div>
 
-      {/* WhatsApp-Style Chat List (Clean #F0F2F5 Selected Row, Zero Side Borders) */}
+      {/* WhatsApp-Style Chat List */}
       <div className="custom-scrollbar flex-1 overflow-y-auto px-2 py-1.5">
         {conversations.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
